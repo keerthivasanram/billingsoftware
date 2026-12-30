@@ -1,5 +1,7 @@
 # Billing and inventory management
 
+**[Project report · Billing software · Sales, stock and customer credit](PROJECT_REPORT.md)**
+
 A point-of-sale application for product lookup, invoicing, customer credit and stock management. Restaurant workflows include table orders and kitchen order tickets (KOT). A separate admin portal manages clients and licenses.
 
 ## Where to start
