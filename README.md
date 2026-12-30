@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Billing and inventory management
 
-## Getting Started
+A point-of-sale application for product lookup, invoicing, customer credit and stock management. Restaurant workflows include table orders and kitchen order tickets (KOT). A separate admin portal manages clients and licenses.
 
-First, run the development server:
+## Where to start
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Application | Responsibility | Database |
+| --- | --- | --- |
+| [Billing system](billing-system/README.md) | Checkout, purchases, expenses, shifts and reports | PostgreSQL |
+| [Admin portal](admin-portal/README.md) | Clients and licenses | SQLite |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Both applications use Next.js, TypeScript and Prisma. Run npm commands inside the relevant application directory. The top-level source tree has no package manifest.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Trace a sale
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Start at the [billing screen](billing-system/src/app/%28protected%29/billing/) and follow product selection into `searchProductsForBilling`.
+2. Inspect `createInvoice` in [billing actions](billing-system/src/app/actions/billing.ts) to see how the server groups writes in a Prisma transaction.
+3. Compare [Invoice, InvoiceItem and Payment](billing-system/prisma/schema.prisma) to see how the sale, individual products and payments are represented.
+4. Follow `collectKhataPayment` in the same actions file for a later payment against customer credit.
 
-## Learn More
+## Local development
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Follow the linked setup guides above. Use fresh databases, generated secrets and fictional customer data. The billing schema currently targets PostgreSQL while its existing migration history targets SQLite. The billing guide describes a disposable development setup that avoids applying the incompatible migration.
